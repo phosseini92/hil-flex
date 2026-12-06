@@ -1,0 +1,8 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "original_archive_sha256": "7a66aa06e2798e02d05ca60b3357165a3e7ba23fcd8c868b4c49c21e6dee2313"
+}

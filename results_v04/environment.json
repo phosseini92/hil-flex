@@ -1,0 +1,13 @@
+{
+  "source_archive_sha256": "515ae599679321eaf2d63782c4199652a738437cbca0322f291485b81fc8f681",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "tests": 59,
+  "designs": 22,
+  "replays": 222,
+  "intervals": 2664,
+  "external_validation": false
+}

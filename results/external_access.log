@@ -1,0 +1,3 @@
+EnergyPlus executable absent
+Docker executable absent
+GET https://api.boptest.net/testcases: curl exit 6, Could not resolve host: api.boptest.net; HTTP 000

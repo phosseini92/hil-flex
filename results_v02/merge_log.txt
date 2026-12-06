@@ -1,0 +1,9 @@
+runs 216 intervals 10368
+                        actual_commitment_kw  delivered_kwh  original_shortfall_kwh  comfort_degree_hours  rebound_peak_kw  original_success
+method       screening                                                                                                                      
+adaptive     False                    1.5000         2.0539                  2.4461                0.1365           0.3202              0.00
+             True                     0.2627         1.7218                  0.1205                0.1931           0.1266              0.75
+robust_fixed False                    1.5000         3.1242                  1.8271                0.5954           0.6168              0.00
+             True                     0.2627         1.7942                  0.0621                0.2523           0.1415              0.75
+matches 51 of 72
+solver fallbacks 0 safety violations 0

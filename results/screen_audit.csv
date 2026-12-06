@@ -1,0 +1,11 @@
+scenario_set,hard_preferences,cap_kw,status
+nominal,True,0.9947901823944139,ok
+nominal,False,1.8089687460859816,ok
+cold,True,1.0944119930707048,ok
+cold,False,2.0,ok
+warm,True,0.9189792964326484,ok
+warm,False,0.9189792964326484,ok
+joint_shared,True,0.26271016175041684,ok
+joint_shared,False,0.9189792964326484,ok
+min_individual_relaxation,True,0.9189792964326484,upper_bound_if_all_feasible
+min_individual_relaxation,False,0.9189792964326484,upper_bound_if_all_feasible

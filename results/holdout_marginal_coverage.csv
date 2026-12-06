@@ -1,0 +1,9 @@
+seed,split,outdoor_error_K,pv_factor,gain_factor,base_error_kw,derating,withdrawal,preference,outdoor_error_K_inside,pv_factor_inside,gain_factor_inside,base_error_kw_inside,all_marginal_inside
+200,holdout,0.9428616873875496,0.9467039656552956,0.764950826221151,0.0837891447463308,False,False,False,True,True,False,True,False
+201,holdout,5.786871567996067,0.7939599934408251,0.9941706743429156,-0.2403029083315104,False,False,True,False,True,True,True,False
+202,holdout,5.435161061445935,0.682387089569291,1.1578775667882255,-0.1205733162035695,True,False,False,False,True,False,True,False
+203,holdout,-1.5851410174880187,0.5631696344194328,0.7937224361787132,0.4903902738981651,True,False,False,True,True,False,True,False
+204,holdout,2.8197045855796024,1.124370129563719,1.0592976905420426,0.3288118236268698,True,True,True,True,False,True,True,False
+205,holdout,-1.0571890250151517,0.4236723528794156,1.1615424381355823,0.163661563560571,False,True,True,True,True,False,True,False
+206,holdout,2.0743813443877874,0.6161245514728397,1.2485397001948184,0.1537968447147865,False,True,False,True,True,False,True,False
+207,holdout,1.4646822456890607,0.7437883862074967,1.1919375440101705,-0.2488259777473425,False,False,False,True,True,False,True,False

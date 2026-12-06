@@ -1,0 +1,20 @@
+runs 96 intervals 4608
+                                commitment_kw  positive_commitment  original_success  delivered_kwh  original_shortfall_kwh  comfort_degree_hours  rebound_peak_kw  solver_fallback_steps  safety_violations
+design            method                                                                                                                                                                                    
+development_fit   adaptive             0.0681                  1.0            0.8750         0.9888                  0.0170                0.0036           0.0366                    0.0                0.0
+                  robust_fixed         0.0681                  1.0            0.8750         0.9888                  0.0170                0.0036           0.0366                    0.0                0.0
+original_envelope adaptive             0.2627                  1.0            0.6250         1.4168                  0.1301                0.0112           0.1787                    0.0                0.0
+                  robust_fixed         0.2627                  1.0            0.6250         1.4168                  0.1301                0.0112           0.1787                    0.0                0.0
+weights           adaptive             1.5000                  1.0            0.0000         1.5642                  2.9358                0.2720           0.1673                    0.0                0.0
+                  robust_fixed         1.5000                  1.0            0.0938         2.8891                  2.0492                1.0847           0.5383                    0.0                0.0
+             scenario_set  hard_preferences   cap_kw                      status
+                  nominal              True 0.994790                          ok
+                  nominal             False 1.808969                          ok
+                     cold              True 1.094412                          ok
+                     cold             False 2.000000                          ok
+                     warm              True 0.918979                          ok
+                     warm             False 0.918979                          ok
+             joint_shared              True 0.262710                          ok
+             joint_shared             False 0.918979                          ok
+min_individual_relaxation              True 0.918979 upper_bound_if_all_feasible
+min_individual_relaxation             False 0.918979 upper_bound_if_all_feasible

@@ -1,0 +1,96 @@
+{
+  "v02": {
+    "runs": 216,
+    "intervals": 10368,
+    "max_abs_residual": {
+      "grid_balance": 1.7763568394002505e-15,
+      "import": 1.7763568394002505e-15,
+      "delivered": 1.1102230246251565e-15,
+      "interval_shortfall": 9.992007221626409e-16,
+      "event_delivered_kwh": 8.881784197001252e-16,
+      "original_shortfall_kwh": 1.3322676295501878e-15,
+      "original_kwh": 1.1102230246251565e-16,
+      "comfort": 8.881784197001252e-15,
+      "rebound": 5.273559366969494e-16
+    },
+    "fresh_rerun": {
+      "summary": {
+        "rows": 216,
+        "numeric_columns": 22,
+        "max_abs_numeric_difference": 0.0
+      },
+      "timeseries": {
+        "rows": 10368,
+        "numeric_columns": 28,
+        "max_abs_numeric_difference": 0.0
+      }
+    }
+  },
+  "v03": {
+    "runs": 96,
+    "intervals": 4608,
+    "max_abs_residual": {
+      "grid_balance": 1.7763568394002505e-15,
+      "import": 1.7763568394002505e-15,
+      "delivered": 1.1102230246251565e-15,
+      "interval_shortfall": 6.661338147750939e-16,
+      "event_delivered_kwh": 8.881784197001252e-16,
+      "original_shortfall_kwh": 8.881784197001252e-16,
+      "original_kwh": 1.1102230246251565e-16,
+      "comfort": 5.329070518200751e-15,
+      "rebound": 4.440892098500626e-16
+    },
+    "fresh_rerun": {
+      "summary": {
+        "rows": 96,
+        "numeric_columns": 20,
+        "max_abs_numeric_difference": 0.0
+      },
+      "timeseries": {
+        "rows": 4608,
+        "numeric_columns": 28,
+        "max_abs_numeric_difference": 0.0
+      }
+    }
+  },
+  "derived_outputs": {
+    "v02": {
+      "pareto.csv": {
+        "rows": 144,
+        "exact_equal": true
+      },
+      "matched_service.csv": {
+        "rows": 72,
+        "exact_equal": true
+      },
+      "baseline_uncertainty.csv": {
+        "rows": 160,
+        "exact_equal": true
+      },
+      "mock_messages.jsonl": {
+        "exact_bytes_equal": true
+      }
+    },
+    "v03": {
+      "screen_audit.csv": {
+        "rows": 10,
+        "exact_equal": true
+      },
+      "independent_integrator.csv": {
+        "rows": 224,
+        "exact_equal": true
+      },
+      "synthetic_design.csv": {
+        "rows": 16,
+        "exact_equal": true
+      },
+      "development_quantiles.json": {
+        "exact_bytes_equal": true
+      },
+      "holdout_marginal_coverage.csv": {
+        "rows": 8,
+        "exact_equal": true
+      }
+    }
+  }
+}
