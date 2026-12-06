@@ -1,0 +1,50 @@
+{
+  "title": "HIL-Flex: Human-in-the-Loop Predictive Control and Reliability-Constrained Energy Flexibility",
+  "description": "<p>HIL-Flex is a Python-based computational research framework for investigating flexibility commitments, forecast uncertainty, causal recourse and occupant permissions in synthetic PV-integrated, heating-dominated buildings.</p><p>The package includes reduced-order thermal models, earlier receding-horizon MPC experiments, finite scenario-tree pre-commitment optimisation and causal policy replay in version 0.4.0, archived outputs, mathematical documentation and 59 automated tests. In three artificial weather scenarios, modelled commitment capacity increased from 0.263 to 0.919 kW when scenario branches became distinguishable. Replay on a structurally different thermal model met the delivery criterion in all three cases but satisfied joint delivery and temperature-preference criteria in none. These results are conditional on the specified synthetic scenarios and do not establish operational reliability.</p><p>No measured building or occupant data, external simulator benchmark, empirical risk calibration, field deployment or real building-management-system integration is included. The new scenario-tree experiment is policy replay, not closed-loop scenario-tree MPC.</p>",
+  "creators": [
+    {
+      "name": "Hosseini, Parisa",
+      "orcid": "0009-0009-0168-8912"
+    }
+  ],
+  "upload_type": "software",
+  "version": "0.4.0",
+  "license": "MIT",
+  "keywords": [
+    "building energy flexibility",
+    "model predictive control",
+    "human-in-the-loop control",
+    "scenario-tree optimisation",
+    "thermal modelling",
+    "uncertainty analysis",
+    "reproducible research",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1109/TSG.2025.3611455",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.enbuild.2026.118464",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jobe.2026.115648",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.aei.2024.103049",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.enconman.2024.119476",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

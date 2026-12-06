@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software in research, please cite this version."
+title: "HIL-Flex: Human-in-the-Loop Predictive Control and Reliability-Constrained Energy Flexibility"
+type: software
+version: "0.4.0"
+license: MIT
+repository-code: "https://github.com/phosseini92/hil-flex"
+authors:
+  - family-names: Hosseini
+    given-names: Parisa
+    orcid: "https://orcid.org/0009-0009-0168-8912"
+abstract: >-
+  Python-based computational research framework for investigating building energy flexibility,
+  reduced-order thermal models, predictive control, causal commitment screening and occupant
+  permissions under synthetic uncertainty. Version 0.4 implements finite scenario-tree
+  pre-commitment optimisation and causal policy replay; external simulation benchmarking and
+  experimental validation are not included.
+keywords:
+  - building energy flexibility
+  - model predictive control
+  - human-in-the-loop control
+  - scenario-tree optimisation
+  - uncertainty analysis
+  - thermal modelling
+  - reproducible research

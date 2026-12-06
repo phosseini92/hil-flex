@@ -4,7 +4,7 @@
 
 A Python-based computational research framework for investigating flexibility commitment feasibility, forecast uncertainty, occupant permissions and the relationship between modelled flexibility and verified delivery in a synthetic heating-dominated, PV-integrated building.
 
-**Research software candidate | Version 0.4.0 | Synthetic data only.** The source, citation and licence are subject to final human review before public release. This software is not intended to control occupied buildings or energy markets.
+**Research software | Version 0.4.0 | Synthetic data only.** This software is not intended to control occupied buildings or energy markets.
 
 ## Research question
 
@@ -61,7 +61,7 @@ The replay checker reports exact file hashes and independently compares numeric 
 | `docs/` | Mathematical specifications, limitations and external benchmark protocol |
 | `scripts/` | Release verification utilities |
 | `.github/workflows/ci.yml` | Proposed continuous-integration workflow |
-| `SHA256SUMS.txt` | Integrity manifest for the release candidate |
+| `SHA256SUMS.txt` | Integrity manifest for the repository contents |
 
 ## Evidence boundaries
 
@@ -79,4 +79,4 @@ The cited studies motivate this research; HIL-Flex does not reproduce their exac
 
 ## Citation and licence
 
-Proposed creator and citation metadata are supplied separately in the publication-review bundle, pending confirmation of contribution and rights. A public repository URL and DOI have not been assigned. No open-source licence is granted by this candidate; the proposed MIT terms require the rights holder's explicit approval. After approval, add the final `CITATION.cff`, `LICENSE` and `.zenodo.json` at repository root and update this section and the manifest before tagging the release.
+Creator: **Parisa Hosseini** ([ORCID](https://orcid.org/0009-0009-0168-8912)). For research use, cite the software using [CITATION.cff](CITATION.cff). The software and associated documentation are licensed under the [MIT License](LICENSE). Repository: https://github.com/phosseini92/hil-flex. A version-specific DOI will be recorded only after the archive is published. See [development provenance](docs/development_provenance.md) for contribution and verification boundaries.
