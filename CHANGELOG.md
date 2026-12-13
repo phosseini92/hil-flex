@@ -1,20 +1,9 @@
-# Changelog
+# Release notes
 
-## 0.4.0 — research candidate
+## v0.5.2 Research Preview — candidate (A.8–A.9)
 
-- Added finite scenario-tree commitment screening and causal policy replay, explicit non-anticipativity and assigned permission-withdrawal risk budgets.
-- Added six tests (59 total) and 22 screening designs with 222 replay records and 2,664 interval rows.
-- Retained the negative finding: all three causal weather paths delivered on the mismatched plant, but none satisfied joint delivery and thermal-preference criteria.
-- Publication preparation adds documentation and reproducibility tooling only; no change to the scientific algorithms or historical CSV outputs.
+Release packaging only: no modifications to frozen simulation algorithms, historical test source or archived A.7 data. Added trace explorer, reproduction runner, public documentation, metadata, CI configuration and provenance manifest. Removed internal application briefs, prior-version large outputs and internal correspondence/context from the public package; minimal baseline fixtures retained. No public release date or DOI assigned.
 
-## 0.3.0
+A.7: action-dependent calibration, individual local exposure guard, consent-aware fallback; mixed/negative findings preserved. A.6: robust revocation and causal online selection; A.5: internal numerical and adversarial audit. Earlier implementations retained for regression and historical context; not all are endorsed as current.
 
-- Separate numerical integrator, conservatism audit, joint objective-weight sensitivity, synthetic development/holdout separation and reproducibility audit (53 tests).
-
-## 0.2.0
-
-- Pre-commitment screening, matched-service comparison, finite-grid Pareto analysis, baseline uncertainty and mock proposed/accepted commitment revisions (47 tests).
-
-## 0.1.0
-
-- RC thermal models, receding-horizon MPC, synthetic weather/PV/permission disturbances and original-commitment accounting (38 tests).
+A.9: prepared static Pages entry, reconciled public repository identity and ORCID against the existing v0.4.0 metadata, and repeated local tests and sample reproduction. Remote release and DOI remain pending.

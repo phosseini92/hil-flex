@@ -1,82 +1,68 @@
-# HIL-Flex v0.4.0
+# HIL-Flex
 
-**Human-in-the-Loop Predictive Control and Reliability-Constrained Energy Flexibility**
+**Human-in-the-loop building decision authority under uncertain thermal evidence**
 
-A Python-based computational research framework for investigating flexibility commitment feasibility, forecast uncertainty, occupant permissions and the relationship between modelled flexibility and verified delivery in a synthetic heating-dominated, PV-integrated building.
+Research preview · v0.5.2 · Parisa Hosseini · MIT
 
-**Research software | Version 0.4.0 | Synthetic data only.** This software is not intended to control occupied buildings or energy markets.
+HIL-Flex is a synthetic shared-office testbed for studying when an intelligent building should act under delegated authority, seek renewed bilateral approval, use a separately authorised fallback, or stop and request an operator. It is not a building-control product and has no physical-device interface.
+
+![Research workflow](docs/workflow.svg)
+
+## Start here
+
+- [Interactive trace explorer](demo/index.html): open locally in a browser (no server, network or installation needed). The static Pages entry point is `docs/index.html`; enable publishing from `main` / `docs` after merging. It replays selected recorded A.7 scenarios, not a live controller.
+- [Reproducibility instructions](docs/REPRODUCIBILITY.md) · [Scientific protocol](docs/METHODS.md) · [Limitations](LIMITATIONS.md) · [Release notes](CHANGELOG.md)
+- [Archived results](results_v052/summary.csv) · [Numerical audit](results_v052/audit.json) · [Data dictionary](docs/DATA.md)
 
 ## Research question
 
-How much flexibility is lost through conservative commitment screening, and under what conditions can causal recourse recover some of that capacity without compromising user permission and thermal preferences? HIL-Flex distinguishes modelled capacity, authorised service and delivered service, rather than treating a reduced commitment as proof of better control.
+When should uncertain thermal evidence reopen a specific delegated building decision for both occupants, and how does preserving individual authority affect operational performance and the distribution of exposure?
 
-## Computational methods
+The prototype separates a bilateral mandate, explicit approval, individual incremental exposure bounds and a separate standing fallback agreement. A simulated withdrawal disables discretion; lack of fallback consent triggers an operator stop. A.7 uses an in-memory scripted mandate; the separate SQLite revocation prototype is retained for regression research, not integrated into every simulation.
 
-- Reduced-order 2R2C controller and structurally distinct 3R2C virtual plant; state-space dynamics, exact discretisation under piecewise-constant inputs and explicit grid import/export accounting.
-- Earlier receding-horizon MPC, rule-based and deterministic comparators, finite-scenario uncertainty-aware optimisation, mock commitment accounting, finite-grid Pareto analysis and sensitivity to baseline bias.
-- Version 0.4: finite scenario-tree linear optimisation for pre-commitment screening; one decision per observable information node; non-anticipativity; assumed permission-withdrawal branches and scenario-mass risk budgets; causal policy replay on both thermal models.
-- Numerical verification against separately implemented scalar heat balances using DOP853 (v0.3); regression tests and reproducible archived experiments.
+## Selected findings (synthetic, descriptive)
 
-The version 0.4 scenario-tree experiment is **not closed-loop scenario-tree MPC**: it replays a precomputed policy without temperature-feedback reoptimisation. Earlier MPC implementations remain in `hilflex/core.py`.
+| Observation | Result |
+| --- | ---: |
+| Automated baseline tests | 223 |
+| Holdout episodes / trace rows (including stops) | 11,520 / 108,106 |
+| Fixed-path menu coverage | 4,608 / 4,608 |
+| Guarded nonreference delegations | 346 |
+| Guarded delegated incremental exposure above 0.05 °C·h | 0 / 346 |
+| Guarded endpoint excursions (all fallback) | 3,264 / 20,487 executed slots |
+| Guarded vs unguarded operator stops | 763 vs 697 |
+| Matched complete guarded vs unguarded episodes | 1,541 |
+| Mean change in worst-person cumulative exposure | +0.112 °C·h |
+| Matched-budget missed events (uncertainty vs uniform expectation) | 48 vs 44 of 88 |
 
-## Key findings (synthetic experiments)
-
-| Comparison | Result |
-|---|---:|
-| Shared scenario control | 0.262710 kW |
-| Causal tree, distinguishable weather branches | 0.918979 kW |
-| Perfect-information diagnostic bound | 0.918979 kW |
-| Delivery on mismatched plant, three causal weather paths | 3/3 |
-| Joint delivery and thermal-preference compliance, same paths | 0/3 |
-
-The capacity comparison holds only for the specified artificial three-path weather family and its revelation structure; it is not evidence of a real building's capacity. With an assigned withdrawal mass of 20%, a 10% risk budget admits no positive sustained commitment, while a 20% budget admits 0.918979 kW by excluding withdrawal leaves from the delivery constraints, not from the predicted thermal bounds or permission constraints. Assigned scenario masses are not empirical probabilities. Refusal to commit is not counted as delivery success. The negative joint-compliance result motivates model calibration and feedback-based control; it is not evidence of controller superiority.
-
-Version 0.4 contains 22 screening designs, 222 model/leaf replays and 2,664 interval records. Repeated paths are not independent statistical samples. See [the mathematical specification and audit](docs/v04_specification_and_audit.md) for definitions, assumptions and results. Earlier numerical and sensitivity studies are retained in `results/` and `results_v02/`.
+Wide uncertainty intervals limit delegation; the trigger did not outperform uniform selection and cumulative fairness did not improve. Permission does not guarantee thermal protection. No human trials, field deployment, external peer review or statistical generalisation are claimed.
 
 ## Quick start
 
-The recorded reproducibility environment uses Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0 and pandas 2.2.3 on Linux. Python 3.13 is recommended. The dependency versions are pinned in `requirements.txt`.
+Tested reference environment: Python 3.13.5, Linux x86_64. Other platforms require verification.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate  # macOS/Linux; Windows: .venv\\Scripts\\activate
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m pytest -q
-python -m hilflex.recourse --out .replay
-python scripts/check_replay.py .replay
-python scripts/manifest.py check
+python scripts/verify_release.py --sample
 ```
 
-The replay checker reports exact file hashes and independently compares numeric columns within a documented tolerance (absolute 1e-7, relative 1e-8), nonnumeric columns exactly and row order unchanged. Exact byte identity is expected in the recorded environment, but is not guaranteed across platforms or solver builds. A cross-platform numerical discrepancy should be investigated, not silently accepted. CI configuration is supplied; no remote workflow run is claimed.
+For full reproduction run `python scripts/verify_release.py --full` (generates a separate output directory, never overwrites the archive). For the standalone numerical audit of existing traces use the instructions in the reproduction guide.
 
 ## Repository map
 
 | Path | Purpose |
-|---|---|
-| `hilflex/` | Thermal models, optimisation, scenario-tree replay and historical experiment entry points |
-| `tests/` | 59 existing automated software tests |
-| `results_v04/` | Original version 0.4 screening and replay outputs, environment and logs |
-| `results/`, `results_v02/` | Historical numerical studies and archived results |
-| `docs/` | Mathematical specifications, limitations and external benchmark protocol |
-| `scripts/` | Release verification utilities |
-| `.github/workflows/ci.yml` | Proposed continuous-integration workflow |
-| `SHA256SUMS.txt` | Integrity manifest for the repository contents |
+| --- | --- |
+| `hilflex/calibrated.py` | Frozen v0.5.2 calibration, controller, synthetic experiments |
+| `hilflex/online.py`, `authority.py`, `revocation.py` | Inherited mechanisms and separate authority prototypes |
+| `tests/`, `baseline/` | Regression, property and solver tests; minimal prior fixtures |
+| `results_v052/` | Archived synthetic outputs |
+| `scripts/` | Independent numerical replay, reproduction and demo generation |
+| `demo/` | Offline trace explorer |
+| `.github/workflows/` | Proposed CI checks (remote execution pending) |
 
-## Evidence boundaries
+## Citation and status
 
-No measured building or occupant data, empirical risk calibration, real BMS or semantic integration, field control, external BOPTEST/EnergyPlus benchmark or peer review is included. The virtual plant is an alternative RC model, not an independent building simulator. Off-tree or ambiguous observations raise an exception in the scenario-tree replay. The six-hour v0.4 horizon does not assess post-event rebound; earlier versions include rebound experiments. No safety or actual reliability guarantee is made. See [external benchmarking protocol](docs/external_benchmark_protocol.md) for proposed future validation and [development provenance](docs/development_provenance.md) for contribution and review status.
-
-## Literature context
-
-The cited studies motivate this research; HIL-Flex does not reproduce their exact algorithms or claim priority over them. See [v0.1 specification](docs/v01_mathematical_specification.md) and [v0.4 audit](docs/v04_specification_and_audit.md).
-
-- Rousseau et al. (2026), IEEE Transactions on Smart Grid. https://doi.org/10.1109/TSG.2025.3611455
-- Yan et al. (2027; online 2026), Energy and Buildings. https://doi.org/10.1016/j.enbuild.2026.118464
-- Zhang et al. (2026), Journal of Building Engineering. https://doi.org/10.1016/j.jobe.2026.115648
-- de Andrade Pereira et al. (2025), Advanced Engineering Informatics. https://doi.org/10.1016/j.aei.2024.103049
-- Nunna et al. (2025), Energy Conversion and Management. https://doi.org/10.1016/j.enconman.2024.119476
-
-## Citation and licence
-
-Creator: **Parisa Hosseini** ([ORCID](https://orcid.org/0009-0009-0168-8912)). For research use, cite the software using [CITATION.cff](CITATION.cff). The software and associated documentation are licensed under the [MIT License](LICENSE). Repository: https://github.com/phosseini92/hil-flex. A version-specific DOI will be recorded only after the archive is published. See [development provenance](docs/development_provenance.md) for contribution and verification boundaries.
+See [CITATION.cff](CITATION.cff). The publication title is HIL-Flex: Human-in-the-loop building decision authority under uncertain thermal evidence. This package is the v0.5.2 release candidate for the existing [HIL-Flex repository](https://github.com/phosseini92/hil-flex). The [v0.4.0 release](https://github.com/phosseini92/hil-flex/releases/tag/v0.4.0) is the earlier energy-flexibility study; the new preview investigates shared decision authority. No v0.5.2 release or DOI has been verified. No institutional affiliation or endorsement is implied. Please cite the version-specific DOI once it is registered, rather than inventing a DOI.

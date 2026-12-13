@@ -1,0 +1,5 @@
+grid,policy,intervals,delegated,nonreference,unapproved_harm,outside
+0.25 kW,unguarded,4608,414,412,399,744
+0.25 kW,guarded,4608,24,0,0,744
+0.05 kW,unguarded,4608,441,441,386,712
+0.05 kW,guarded,4608,72,72,0,712
