@@ -2,12 +2,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
-venv/
+reproduction_runs/
 *.egg-info/
-build/
-dist/
-.coverage
-htmlcov/
 .DS_Store
-.env
-.replay/

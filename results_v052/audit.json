@@ -1,0 +1,114 @@
+{
+  "rows": 108106,
+  "episodes": 11520,
+  "errors": {},
+  "max_thermal_discrepancy": 2.504663143554353e-13,
+  "paired_complete": {
+    "n": 1541,
+    "mean_A": -0.1226096308312576,
+    "mean_B": 0.1252489885709186,
+    "mean_worst": 0.11179689131644734,
+    "worst_improved": 8,
+    "worst_worsened": 290,
+    "pareto_improved": 0
+  },
+  "matched_budget": [
+    {
+      "plant": "all",
+      "blocks": 384,
+      "queries": 384,
+      "events": 88,
+      "uncertainty_miss": 48,
+      "uniform_expected_miss": 44.0,
+      "regret_captured": 4.967781279787389,
+      "uniform_expected_regret": 5.202850241137896,
+      "deferred": 0
+    },
+    {
+      "plant": "test2",
+      "blocks": 19,
+      "queries": 19,
+      "events": 0,
+      "uncertainty_miss": 0,
+      "uniform_expected_miss": 0.0,
+      "regret_captured": 0.0257347555261908,
+      "uniform_expected_regret": 0.0128673777630954,
+      "deferred": 0
+    },
+    {
+      "plant": "test3",
+      "blocks": 207,
+      "queries": 207,
+      "events": 68,
+      "uncertainty_miss": 38,
+      "uniform_expected_miss": 34.0,
+      "regret_captured": 3.4415047687331994,
+      "uniform_expected_regret": 3.826873545595935,
+      "deferred": 0
+    },
+    {
+      "plant": "test4",
+      "blocks": 5,
+      "queries": 5,
+      "events": 0,
+      "uncertainty_miss": 0,
+      "uniform_expected_miss": 0.0,
+      "regret_captured": 0.0,
+      "uniform_expected_regret": 0.0,
+      "deferred": 0
+    },
+    {
+      "plant": "test5",
+      "blocks": 153,
+      "queries": 153,
+      "events": 20,
+      "uncertainty_miss": 10,
+      "uniform_expected_miss": 10.0,
+      "regret_captured": 1.5005417555279987,
+      "uniform_expected_regret": 1.3631093177788653,
+      "deferred": 0
+    }
+  ],
+  "holdout_fixed_menu_coverage": 4608,
+  "holdout_fixed_slots": 4608,
+  "holdout_fixed_episode_coverage": 384,
+  "holdout_fixed_episodes": 384,
+  "resolution": [
+    {
+      "grid": "0.25 kW",
+      "policy": "unguarded",
+      "intervals": 4608,
+      "delegated": 414,
+      "nonreference": 412,
+      "unapproved_harm": 399,
+      "outside": 744
+    },
+    {
+      "grid": "0.25 kW",
+      "policy": "guarded",
+      "intervals": 4608,
+      "delegated": 24,
+      "nonreference": 0,
+      "unapproved_harm": 0,
+      "outside": 744
+    },
+    {
+      "grid": "0.05 kW",
+      "policy": "unguarded",
+      "intervals": 4608,
+      "delegated": 441,
+      "nonreference": 441,
+      "unapproved_harm": 386,
+      "outside": 712
+    },
+    {
+      "grid": "0.05 kW",
+      "policy": "guarded",
+      "intervals": 4608,
+      "delegated": 72,
+      "nonreference": 72,
+      "unapproved_harm": 0,
+      "outside": 712
+    }
+  ]
+}
